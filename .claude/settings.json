@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(echo \"filter-repo:\"; \\(Get-Command git-filter-repo -ErrorAction SilentlyContinue\\).Source; echo \"log:\"; git log --oneline --all; echo \"env in history:\"; git log --all --oneline -- backend/.env)",
+      "PowerShell($env:FILTER_BRANCH_SQUELCH_WARNING=1; git filter-branch --force --index-filter \"git rm --cached --ignore-unmatch backend/.env\" --prune-empty --tag-name-filter cat -- --all)",
+      "PowerShell(git for-each-ref --format=\"%\\(refname\\)\" refs/original/ | ForEach-Object { git update-ref -d $_ }; git reflog expire --expire=now --all; git gc --prune=now --quiet; echo \"env in any history now:\"; git log --all --oneline -- backend/.env; echo \"\\(empty = clean\\)\")"
+    ]
+  }
+}
